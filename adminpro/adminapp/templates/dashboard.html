@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #f6f9fc, #eef2f7);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1e3c72, #2a5298);
+            position: fixed;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main */
+        .main {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .header {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card i {
+            font-size: 30px;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            opacity: 0.3;
+        }
+
+        .card h3 {
+            margin: 0;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Different Colors */
+        .card1 { background: linear-gradient(45deg, #ff7e5f, #feb47b); }
+        .card2 { background: linear-gradient(45deg, #36d1dc, #5b86e5); }
+        .card3 { background: linear-gradient(45deg, #11998e, #38ef7d); }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2><i class="fa-solid fa-user-shield"></i> Admin</h2>
+
+    <a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+    <a href="#"><i class="fa-solid fa-user-graduate"></i> Students</a>
+    <a href="#"><i class="fa-solid fa-book"></i> Courses</a>
+    <a href="#"><i class="fa-solid fa-chart-pie"></i> Reports</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+    <div class="header">
+        <h2>📊 Dashboard Overview</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card card1">
+            <h3>Total Students</h3>
+            <p>{{ students }}</p>
+            <i class="fa-solid fa-users"></i>
+        </div>
+
+        <div class="card card2">
+            <h3>Total Courses</h3>
+            <p>{{ courses }}</p>
+            <i class="fa-solid fa-book-open"></i>
+        </div>
+
+        <div class="card card3">
+            <h3>Revenue</h3>
+            <p>₹ {{ revenue }}</p>
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
